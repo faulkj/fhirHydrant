@@ -1,6 +1,6 @@
 import FHIR from "fhirclient"
 import { config } from "../../config/index.ts"
-import { getTokenResponse } from "./auth.ts"
+import { getFhirClientState } from "./auth.ts"
 
 const
    smart = (FHIR as unknown as (env: object) => SmartNamespace)({}),
@@ -8,12 +8,8 @@ const
    absoluteUrl = (url: string): string =>
       /^https?:\/\//i.test(url) ? url : `${config.fhirServerUrl.replace(/\/$/, "")}/${url.replace(/^\//, "")}`
 
-/** Creates a fhirclient instance pre-wired with the current SMART auth token. */
-export const createFhirClient = (): FhirClient =>
-   smart.client({
-      serverUrl: config.fhirServerUrl,
-      tokenResponse: getTokenResponse(),
-   })
+/** Creates a fhirclient instance from the backend's ready-to-spread handoff state (live token). */
+export const createFhirClient = (): FhirClient => smart.client(getFhirClientState())
 
 /**
  * Performs an authenticated raw FHIR request without fhirclient's content decoding, so native

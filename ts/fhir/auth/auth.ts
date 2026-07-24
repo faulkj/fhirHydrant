@@ -6,7 +6,6 @@ import { scopeSignature } from "./scopes.ts"
 
 let
    starter: Provider | undefined,
-   unsubscribe: (() => void) | undefined,
    onScopeChange: (() => void) | undefined,
    jwksJson: string | undefined
 
@@ -17,7 +16,7 @@ export const setScopeChangeHandler = (handler: () => void): void => {
    onScopeChange = handler
 }
 
-const makeStarter = (scopes: string[]): Provider =>
+const makeStarter = (scopes: string[]): Promise<Provider> =>
    fhirStarter({
       serverUrl: config.fhirServerUrl,
       clientId: config.fhirClientId,
@@ -29,9 +28,9 @@ const makeStarter = (scopes: string[]): Provider =>
       ...(config.fhirJwksUrl && { jwksUrl: config.fhirJwksUrl }),
    })
 
-const subscribeScopeWatch = (active: Provider): (() => void) => {
+const subscribeScopeWatch = (active: Provider): void => {
    let signature = scopeSignature(active.tokenResponse().scope)
-   return active.onRefresh(() => {
+   active.onRefresh(() => {
       const next = scopeSignature(active.tokenResponse().scope)
       if (next === signature) return
       signature = next
@@ -41,54 +40,51 @@ const subscribeScopeWatch = (active: Provider): (() => void) => {
    })
 }
 
-/** Initialises fhirStarter and acquires the first access token. Call once at startup. No-op when auth is disabled. */
+/** Initialises the single fhirStarter provider and acquires the first token. Call once at startup. No-op when auth is disabled. */
 export const startAuth = async (): Promise<void> => {
    if (!config.authEnabled) return
-   starter = makeStarter(getRequestedScopes())
-   const active = starter
    log.debug(`🔑 Requesting scopes: ${getRequestedScopes().join(", ")}`)
-   await active.start()
+   starter = await makeStarter(getRequestedScopes())
    log.info("🔑 Auth started — token acquired")
-   log.debug(`🔑 Granted scope: ${active.tokenResponse().scope ?? "(none)"}`)
-   unsubscribe = subscribeScopeWatch(active)
-}
-
-/** Stops the proactive token-refresh loop. Call during graceful shutdown. */
-export const stopAuth = (): void => {
-   starter?.stop()
+   log.debug(`🔑 Granted scope: ${starter.tokenResponse().scope ?? "(none)"}`)
+   subscribeScopeWatch(starter)
 }
 
 /**
- * Atomically swaps in a fresh starter for the given scopes. The old starter stays live until
- * acquisition succeeds; on success the old callback is unsubscribed, `commit` runs synchronously
- * with the new token visible, the new watch is installed, and the old starter is stopped. On failure
- * the candidate is discarded and old auth/definitions/catalog stay untouched. Returns success.
+ * Re-acquires a token for changed scopes on the single provider. On success `commit` runs with the
+ * new token visible; on failure the current scopes/definitions/catalog stay untouched. Returns success.
  */
-export const replaceAuth = async (scopes: string[], commit: () => void): Promise<boolean> => {
-   if (!config.authEnabled) { commit(); return true }
-   const candidate = makeStarter(scopes)
+export const reloadScopes = async (scopes: string[], commit: () => void): Promise<boolean> => {
+   if (!config.authEnabled || !starter) { commit(); return true }
    try {
-      await candidate.start()
+      await starter.applyScopes(scopes)
    } catch (err) {
-      candidate.stop()
-      log.error("🔑 Auth replacement failed — keeping current scopes/tools:", err instanceof Error ? err.message : err)
+      log.error("🔑 Scope reload failed — keeping current scopes/tools:", err instanceof Error ? err.message : err)
       return false
    }
-   const old = starter
-   unsubscribe?.()
-   starter = candidate
    commit()
-   unsubscribe = subscribeScopeWatch(candidate)
-   old?.stop()
-   log.info("🔑 Auth replaced with new scopes")
+   log.info("🔑 Auth reloaded with new scopes")
    return true
 }
 
 /** Returns the getter-backed token response object. Reflects the current valid token, or an unauthenticated token when auth is disabled. */
 export const getTokenResponse = (): AuthToken => starter?.tokenResponse() ?? NO_AUTH_TOKEN
 
-/** Express GET handler serving the provider-derived JWKS (active + retired keys). Cached after the first request. */
+/** Backend's ready-to-spread `FHIR.client(...)` state (live token). Falls back to an unauthenticated state when auth is disabled. */
+export const getFhirClientState = (): FhirClientState =>
+   starter?.fhirClient ?? { serverUrl: config.fhirServerUrl, tokenResponse: NO_AUTH_TOKEN }
+
+/** Express GET handler serving the config-derived JWKS (active + retired keys). Cached after the first request. */
 export const jwksHandler = async (_req: Req, res: Res): Promise<void> => {
-   jwksJson ??= JSON.stringify(await makeStarter(getRequestedScopes()).getJwks())
+   jwksJson ??= JSON.stringify(await fhirStarter.getJwks({
+      serverUrl: config.fhirServerUrl,
+      clientId: config.fhirClientId,
+      privateKey: config.fhirActiveKey.privateKey,
+      tokenEndpointUrl: config.fhirTokenEndpoint,
+      scopes: getRequestedScopes(),
+      keyId: config.fhirActiveKey.kid,
+      retiredKeys: config.fhirRetiredKeys.map(({ privateKey, kid }) => ({ key: privateKey, keyId: kid })),
+      ...(config.fhirJwksUrl && { jwksUrl: config.fhirJwksUrl }),
+   }))
    res.set("Cache-Control", "public, max-age=3600").type("application/json").send(jwksJson)
 }

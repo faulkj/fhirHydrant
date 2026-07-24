@@ -4,7 +4,7 @@ import { log } from "./log.ts"
 import { parseDefinitions, definitionsSignature, committedDefinitionsSignature, commitDefinitions, getRequestedScopes } from "./fhir/model/definitions.ts"
 import { parseOperations, operationsSignature, committedOperationsSignature, commitOperations } from "./fhir/model/operations.ts"
 import { configDirs } from "./fhir/model/config-paths.ts"
-import { replaceAuth } from "./fhir/auth/auth.ts"
+import { reloadScopes } from "./fhir/auth/auth.ts"
 
 let
    busy = false,
@@ -57,7 +57,7 @@ const
          scopesChanged = candidate.scopes.join(",") !== getRequestedScopes().join(","),
          commit = (): void => { commitDefinitions(candidate); refresh() }
       scopesChanged
-         ? await replaceAuth(candidate.scopes, commit)
+         ? await reloadScopes(candidate.scopes, commit)
          : commit()
       log.info(`📋 Reloaded from ${source}`)
    }

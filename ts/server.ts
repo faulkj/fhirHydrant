@@ -19,7 +19,7 @@ import { log } from "./log.ts"
 import { pkgVersion } from "./mcp/registry/server-catalog.ts"
 import { fhirVersionLabel } from "./fhir/transform/fhir-model.ts"
 import { initAuditSinks } from "./audit.ts"
-import { startAuth, stopAuth, setScopeChangeHandler } from "./fhir/auth/auth.ts"
+import { startAuth, setScopeChangeHandler } from "./fhir/auth/auth.ts"
 import { fetchMetadata, setMetadataChangeHandler } from "./fhir/model/metadata.ts"
 import { buildServer } from "./mcp/registry/server-catalog.ts"
 import { validateAuthzConfig } from "./mcp/authz/providers.ts"
@@ -88,7 +88,6 @@ const shutdown = async (code = 0): Promise<void> => {
    if (shutdownInProgress) return
    shutdownInProgress = true
    log.log("🛑 Shutting down...")
-   stopAuth()
    await close()
    process.exit(code)
 }
