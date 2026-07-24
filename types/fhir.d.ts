@@ -34,13 +34,8 @@ interface ResourceValidationResult {
    errors: string[]
 }
 
-/** Getter-backed token response compatible with fhirclient — access_token always reflects the latest issued token. */
-type TokenResponse = {
-   token_type: "bearer"
-   readonly access_token: string | undefined
-   readonly expires_in: number | undefined
-   readonly scope?: string
-}
+/** Getter-backed token response, inferred from the backend provider so shapes never drift. */
+type AuthToken = ReturnType<Provider["tokenResponse"]>
 
 /** Individual SMART v2 permission character. */
 type ScopePermission = "c" | "r" | "u" | "d" | "s"

@@ -10,7 +10,7 @@ let
    onScopeChange: (() => void) | undefined,
    jwksJson: string | undefined
 
-const NO_AUTH_TOKEN: TokenResponse = { token_type: "bearer", access_token: undefined, expires_in: undefined }
+const NO_AUTH_TOKEN: AuthToken = { token_type: "bearer", access_token: undefined, expires_in: undefined, scope: undefined }
 
 /** Registers the callback invoked after a token refresh materially changes the granted backend scopes. */
 export const setScopeChangeHandler = (handler: () => void): void => {
@@ -19,6 +19,7 @@ export const setScopeChangeHandler = (handler: () => void): void => {
 
 const makeStarter = (scopes: string[]): Provider =>
    fhirStarter({
+      serverUrl: config.fhirServerUrl,
       clientId: config.fhirClientId,
       privateKey: config.fhirActiveKey.privateKey,
       tokenEndpointUrl: config.fhirTokenEndpoint,
@@ -84,7 +85,7 @@ export const replaceAuth = async (scopes: string[], commit: () => void): Promise
 }
 
 /** Returns the getter-backed token response object. Reflects the current valid token, or an unauthenticated token when auth is disabled. */
-export const getTokenResponse = (): TokenResponse => starter?.tokenResponse() ?? NO_AUTH_TOKEN
+export const getTokenResponse = (): AuthToken => starter?.tokenResponse() ?? NO_AUTH_TOKEN
 
 /** Express GET handler serving the provider-derived JWKS (active + retired keys). Cached after the first request. */
 export const jwksHandler = async (_req: Req, res: Res): Promise<void> => {
