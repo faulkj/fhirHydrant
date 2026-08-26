@@ -6,12 +6,12 @@
     "url": "https://github.com/faulkj/fhirHydrant",
     "source": "github"
   },
-  "version": "0.17.1",
+  "version": "0.17.2",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "fhirhydrant",
-      "version": "0.17.1",
+      "version": "0.17.2",
       "transport": {
         "type": "stdio"
       },

@@ -30,9 +30,13 @@ jobs:
          - name: Install dependencies
            run: npm ci
 
-         - name: Verify release versions
+         - name: Verify release tag
            run: |
-              node -e "const p=require('./package.json'),s=require('./server.json'),v=p.version; if(s.version!==v||s.packages?.[0]?.version!==v) throw new Error('package.json and server.json versions must match'); const tag=process.env.GITHUB_REF_TYPE==='tag'?process.env.GITHUB_REF_NAME:null; if(tag&&tag!=='v'+v) throw new Error('Tag '+tag+' does not match v'+v)"
+              node -e "const v=require('./package.json').version,tag=process.env.GITHUB_REF_TYPE==='tag'?process.env.GITHUB_REF_NAME:null; if(tag&&tag!=='v'+v) throw new Error('Tag '+tag+' does not match v'+v)"
+
+         - name: Set MCP manifest version
+           run: |
+              node -e "const fs=require('fs'),p=require('./package.json'),s=require('./server.json'); s.version=p.version; let found=false; for(const pkg of s.packages??[]) if(pkg.identifier===p.name){pkg.version=p.version;found=true} if(!found) throw new Error('server.json has no package entry for '+p.name); fs.writeFileSync('server.json',JSON.stringify(s,null,2)+'\n')"
 
          - name: Check and build
            run: |
