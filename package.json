@@ -1,6 +1,6 @@
 {
    "name": "fhirhydrant",
-   "version": "0.17.1",
+   "version": "0.17.2",
    "mcpName": "io.github.faulkj/fhirhydrant",
    "description": "Node.js FHIR MCP server with SMART Backend Services, metadata-aware search/CRUD tools, compact responses, and FHIRPath filtering.",
    "author": "Joshua Faulkenberry <j@joshuafaulkenberry.com> (https://joshuafaulkenberry.com/)",
