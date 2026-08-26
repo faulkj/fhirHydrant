@@ -1,0 +1,81 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.faulkj/fhirhydrant",
+  "description": "FHIR MCP server with SMART Backend Services, response compaction, FHIRPath, and guarded writes.",
+  "repository": {
+    "url": "https://github.com/faulkj/fhirHydrant",
+    "source": "github"
+  },
+  "version": "0.17.1",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "fhirhydrant",
+      "version": "0.17.1",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "description": "Run the installed package over MCP stdio.",
+          "isRequired": true,
+          "format": "string",
+          "name": "MCP_TRANSPORT",
+          "value": "stdio"
+        },
+        {
+          "description": "FHIR authentication mode. Use none only for an unauthenticated FHIR endpoint.",
+          "isRequired": true,
+          "format": "string",
+          "name": "FHIR_AUTH",
+          "default": "smart",
+          "choices": [
+            "smart",
+            "none"
+          ]
+        },
+        {
+          "description": "Full base URL of the FHIR API, such as https://fhir.example.org/fhir/R4.",
+          "isRequired": true,
+          "format": "string",
+          "name": "FHIR_SERVER_URL",
+          "placeholder": "https://fhir.example.org/fhir/R4"
+        },
+        {
+          "description": "SMART Backend Services token endpoint. Required when FHIR_AUTH=smart unless it can be derived from FHIR_BASE_URL.",
+          "format": "string",
+          "name": "FHIR_TOKEN_URL",
+          "placeholder": "https://fhir.example.org/oauth2/token"
+        },
+        {
+          "description": "SMART Backend Services client ID. Required when FHIR_AUTH=smart.",
+          "format": "string",
+          "name": "FHIR_CLIENT_ID"
+        },
+        {
+          "description": "Base64-encoded PKCS#8 private signing key. Required when FHIR_AUTH=smart.",
+          "format": "string",
+          "isSecret": true,
+          "name": "FHIR_ACTIVE_KEY"
+        },
+        {
+          "description": "Externally reachable JWKS URL for the signing key. Recommended for SMART authentication over stdio.",
+          "format": "string",
+          "name": "FHIR_JWKS_URL",
+          "placeholder": "https://example.org/.well-known/jwks.json"
+        },
+        {
+          "description": "FHIR release used for FHIRPath and response shaping.",
+          "format": "string",
+          "name": "FHIR_VERSION",
+          "default": "R4",
+          "choices": [
+            "R4",
+            "R4B",
+            "R5"
+          ]
+        }
+      ]
+    }
+  ]
+}

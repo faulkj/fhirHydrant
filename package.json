@@ -1,6 +1,7 @@
 {
    "name": "fhirhydrant",
-   "version": "0.17.0",
+   "version": "0.17.1",
+   "mcpName": "io.github.faulkj/fhirhydrant",
    "description": "Node.js FHIR MCP server with SMART Backend Services, metadata-aware search/CRUD tools, compact responses, and FHIRPath filtering.",
    "author": "Joshua Faulkenberry <j@joshuafaulkenberry.com> (https://joshuafaulkenberry.com/)",
    "license": "Kopimi",
@@ -45,30 +46,33 @@
       "prepublishOnly": "npm run build",
       "start": "node bin/server.js",
       "dev": "node --env-file=.env --experimental-strip-types --watch ts/server.ts --dev",
-      "inspector": "npx @modelcontextprotocol/inspector --transport http --server-url http://localhost:5000/mcp"
+      "inspector": "npx @modelcontextprotocol/inspector@latest http://localhost:5000/mcp"
    },
    "dependencies": {
       "@fhirstarter/backend": "^2.1.0",
-      "@modelcontextprotocol/express": "2.0.0-beta.5",
-      "@modelcontextprotocol/node": "2.0.0-beta.5",
-      "@modelcontextprotocol/server": "2.0.0-beta.5",
-      "content-disposition": "^2.0.1",
+      "@modelcontextprotocol/express": "2.0.0",
+      "@modelcontextprotocol/node": "2.0.0",
+      "@modelcontextprotocol/server": "2.0.0",
+      "content-disposition": "^3.0.0",
       "express": "^5.2.1",
       "fhirclient": "^2.6.3",
-      "fhirpath": "^5.0.0",
-      "jose": "^6.2.4",
+      "fhirpath": "^5.2.0",
+      "jose": "^6.2.10",
       "zod": "^4.4.3"
    },
    "devDependencies": {
       "@types/express": "^5.0.6",
-      "@types/node": "^26.1.1",
+      "@types/node": "^26.3.0",
       "tsup": "^8.5.1",
       "typescript": "^7.0.2"
    },
    "overrides": {
-      "@hono/node-server": "2.0.11",
-      "esbuild": "0.28.1",
-      "hono": "4.12.31",
+      "@hono/node-server": "2.1.1",
+      "esbuild": "0.28.2",
+      "hono": "4.13.5",
+      "metro": "0.84.5",
+      "metro-config": "0.84.5",
+      "metro-transform-worker": "0.84.5",
       "uuid": ">=11.1.1"
    }
 }
