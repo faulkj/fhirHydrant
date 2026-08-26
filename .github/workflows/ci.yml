@@ -1,0 +1,49 @@
+name: CI
+
+on:
+   push:
+      branches:
+         - master
+   pull_request:
+      branches:
+         - master
+
+permissions:
+   contents: read
+
+jobs:
+   validate:
+      runs-on: ubuntu-latest
+      steps:
+         - name: Checkout
+           uses: actions/checkout@v7
+
+         - name: Setup Node
+           uses: actions/setup-node@v7
+           with:
+              node-version: 24
+              package-manager-cache: false
+
+         - name: Install dependencies
+           run: npm ci
+
+         - name: Typecheck
+           run: npm run check
+
+         - name: Build
+           run: npm run build
+
+         - name: Inspect package
+           run: npm pack --dry-run
+
+         - name: Lint workflows
+           run: |
+              bash <(curl -sSfL https://raw.githubusercontent.com/rhysd/actionlint/main/scripts/download-actionlint.bash)
+              ./actionlint
+
+         - name: Install MCP publisher
+           run: |
+              curl -L "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_$(uname -s | tr '[:upper:]' '[:lower:]')_$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/').tar.gz" | tar xz mcp-publisher
+
+         - name: Validate MCP manifest
+           run: ./mcp-publisher validate
