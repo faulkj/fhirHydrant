@@ -1,8 +1,9 @@
 # fhirHydrant: _FHIR MCP Server_
 
-A modern, fully configurable, open-source Node.js MCP server for R4+ FHIR APIs. It
-connects MCP-compatible clients to clinical data over SMART on FHIR v2 Backend
-Services using signed JWT client credentials.
+A modern, fully configurable, open-source Node.js Model Context Protocol (MCP) 
+server for R4+ FHIR APIs. It connects MCP-compatible LLM AI clients to 
+clinical data over SMART on FHIR v2 Backend Services using signed JWT client 
+credentials.
 
 fhirHydrant turns FHIR resources, named operations, terminology lookups, and
 pagination into MCP tools. The default resources and operations are starting
