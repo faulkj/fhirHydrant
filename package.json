@@ -1,6 +1,6 @@
 {
    "name": "fhirhydrant",
-   "version": "0.17.2",
+   "version": "0.17.3",
    "mcpName": "io.github.faulkj/fhirhydrant",
    "description": "Node.js FHIR MCP server with SMART Backend Services, metadata-aware search/CRUD tools, compact responses, and FHIRPath filtering.",
    "author": "Joshua Faulkenberry <j@joshuafaulkenberry.com> (https://joshuafaulkenberry.com/)",
@@ -62,7 +62,7 @@
    },
    "devDependencies": {
       "@types/express": "^5.0.6",
-      "@types/node": "^26.3.0",
+      "@types/node": "^26.4.0",
       "tsup": "^8.5.1",
       "typescript": "^7.0.2"
    },
@@ -74,5 +74,10 @@
       "metro-config": "0.84.5",
       "metro-transform-worker": "0.84.5",
       "uuid": ">=11.1.1"
+   },
+   "allowScripts": {
+      "core-js": false,
+      "esbuild": false,
+      "fhirpath": false
    }
 }
