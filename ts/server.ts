@@ -88,9 +88,11 @@ const shutdown = async (code = 0): Promise<void> => {
    if (shutdownInProgress) return
    shutdownInProgress = true
    log.log("🛑 Shutting down...")
-   await close()
+   await close().catch(() => {})
    process.exit(code)
 }
 
 process.on("SIGINT", () => void shutdown(0))
 process.on("SIGTERM", () => void shutdown(0))
+process.on("uncaughtException", (err) => { log.error("💥 Uncaught exception:", err), void shutdown(1) })
+process.on("unhandledRejection", (reason) => { log.error("💥 Unhandled rejection:", reason), void shutdown(1) })
