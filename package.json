@@ -57,22 +57,18 @@
       "express": "^5.2.1",
       "fhirclient": "^2.6.3",
       "fhirpath": "^5.2.0",
-      "jose": "^6.2.10",
-      "zod": "^4.4.3"
+      "jose": "^6.2.12",
+      "zod": "^4.6.5"
    },
    "devDependencies": {
       "@types/express": "^5.0.6",
-      "@types/node": "^26.4.0",
+      "@types/node": "^26.5.1",
       "tsup": "^8.5.1",
       "typescript": "^7.0.2"
    },
    "overrides": {
-      "@hono/node-server": "2.1.1",
+      "csv-parse": ">=7.0.2",
       "esbuild": "0.28.2",
-      "hono": "4.13.5",
-      "metro": "0.84.5",
-      "metro-config": "0.84.5",
-      "metro-transform-worker": "0.84.5",
       "uuid": ">=11.1.1"
    },
    "allowScripts": {
