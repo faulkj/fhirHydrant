@@ -1,9 +1,12 @@
-import FHIR from "fhirclient"
+import { createRequire } from "node:module"
 import { config } from "../../config/index.ts"
 import { getFhirClientState } from "./auth.ts"
 
 const
-   smart = (FHIR as unknown as (env: object) => SmartNamespace)({}),
+   // fhirclient 3.x ships broken ESM (extensionless relative imports) — load the working CJS build.
+   { smart: makeSmart } = createRequire(import.meta.url)("fhirclient/node") as typeof import("fhirclient/node"),
+   // Dummy request/response: the NodeAdapter only touches them for session/redirect flows we never use.
+   smart = makeSmart({ headers: {}, socket: {} } as never, {} as never),
 
    absoluteUrl = (url: string): string =>
       /^https?:\/\//i.test(url) ? url : `${config.fhirServerUrl.replace(/\/$/, "")}/${url.replace(/^\//, "")}`

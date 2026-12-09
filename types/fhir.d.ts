@@ -40,15 +40,8 @@ type AuthToken = ReturnType<Provider["tokenResponse"]>
 /** Individual SMART v2 permission character. */
 type ScopePermission = "c" | "r" | "u" | "d" | "s"
 
-/** Shape of the object returned by calling the fhirclient smart() function — exposes the static client factory. */
-type SmartNamespace = {
-   client: (
-      state: object,
-   ) => InstanceType<typeof import("fhirclient/lib/Client.js").default>
-}
-
 /** fhirclient instance type. */
-type FhirClient = ReturnType<typeof import("fhirclient").client>
+type FhirClient = import("fhirclient/Client").default
 
 /** Parsed capability metadata for a single FHIR resource type (internal fast-lookup shape). */
 interface ResourceMeta {
