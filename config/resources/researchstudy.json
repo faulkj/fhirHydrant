@@ -1,0 +1,27 @@
+{
+   "resource": "ResearchStudy",
+   "toolName": "researchstudy",
+   "title": "Research Study",
+   "description": "Search for or read a FHIR ResearchStudy resource — research studies tracked in Epic: title, status, identifier, and principal investigator. NOT patient-scoped: there is no patient parameter; Epic requires identifier (study code or NCT number) or title to search. Find a patient's studies via the researchsubject tool instead. For direct read, provide _id alone.",
+   "supportsDirectRead": true,
+   "searchParams": {
+      "_id": "ResearchStudy resource ID — performs direct read when provided alone",
+      "category": "Study category",
+      "date": "Study date",
+      "focus": "Focus of the study",
+      "identifier": "Study code or National Clinical Trial (NCT) number — required by Epic unless title is provided",
+      "keyword": "Study keyword",
+      "location": "Study location",
+      "partof": "Larger study this is part of",
+      "principalinvestigator": "Researcher who oversees the study",
+      "protocol": "Study protocol",
+      "site": "Study site",
+      "sponsor": "Study sponsor",
+      "status": "Current state of the study",
+      "title": "Name of the study — required by Epic unless identifier is provided"
+   },
+   "requireOneOf": [
+      "identifier",
+      "title"
+   ]
+}

@@ -1,0 +1,22 @@
+{
+   "resource": "EpisodeOfCare",
+   "toolName": "episodeofcare",
+   "title": "Episode of Care",
+   "description": "Search for or read a FHIR EpisodeOfCare resource — episode type, care team, diagnosis, and start/end dates for longitudinal episodes such as Transplant, Dialysis, or Cardiac (supported types vary by Epic organization). For direct read, provide _id alone. For search, Epic requires BOTH patient AND type — type is the numeric Epic episode type ID or episode class ID (not a FHIR code); use the valueset tool to determine valid values. Narrow with status (active, finished, cancelled).",
+   "supportsDirectRead": true,
+   "searchParams": {
+      "_id": "EpisodeOfCare resource ID — performs direct read when provided alone",
+      "care-manager": "Care manager for the episode",
+      "condition": "Condition resource the episode of care is for",
+      "date": "Episode start date (all episodes) and end date (resolved episodes)",
+      "identifier": "Encoded ID for the episode",
+      "incoming-referral": "Referral that initiated the episode",
+      "organization": "Managing organization",
+      "patient": "Patient resource ID or reference — required",
+      "status": "Episode status: active, finished, or cancelled (Epic active, resolved, deleted); omit for all",
+      "type": "Numeric Epic episode type ID (I HBD .1) or episode class (I HBD 130) — required by Epic alongside patient"
+   },
+   "requireOneOf": [
+      "patient"
+   ]
+}

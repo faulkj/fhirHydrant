@@ -1,0 +1,25 @@
+{
+   "resource": "Coverage",
+   "toolName": "coverage",
+   "title": "Coverage",
+   "description": "Search for or read a FHIR Coverage resource — a patient's insurance coverage. Epic creates one Coverage resource per patient-coverage combination; the patient on the resource is the beneficiary. For direct read, provide _id alone. For search, provide patient or beneficiary (if both, they must match); narrow with status or type.",
+   "supportsDirectRead": true,
+   "searchParams": {
+      "_id": "Coverage resource ID — performs direct read when provided alone",
+      "beneficiary": "Patient resource ID of the beneficiary (subscriber or member) on the coverage — required unless patient is provided",
+      "class-type": "Type of class, such as group or plan",
+      "class-value": "Epic ID of the plan or group associated with the class",
+      "dependent": "Member ID of the beneficiary when they are not the subscriber",
+      "identifier": "Epic coverage ID",
+      "patient": "Patient resource ID linked to the coverage — required unless beneficiary is provided",
+      "payor": "Billing organization on the coverage",
+      "policy-holder": "Policy holder reference",
+      "status": "Coverage status: active or cancelled",
+      "subscriber": "Patient resource ID of the subscriber on the coverage",
+      "type": "Payer type, such as PPO, HMO, or POST"
+   },
+   "requireOneOf": [
+      "patient",
+      "beneficiary"
+   ]
+}

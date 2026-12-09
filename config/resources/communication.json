@@ -1,0 +1,28 @@
+{
+   "resource": "Communication",
+   "toolName": "communication",
+   "title": "Communication",
+   "description": "Search for or read a FHIR Communication resource. Epic exposes variants: community-resource messages (between health systems and community-based organizations about CCSC referral requests) searched by patient or subject, and patient-education documentation which instead requires based-on (CarePlan reference) plus encounter. For direct read, provide _id alone. For search, provide patient or subject; narrow with based-on, part-of (Task), encounter, or sent.",
+   "supportsDirectRead": true,
+   "searchParams": {
+      "_id": "Communication resource ID — performs direct read when provided alone",
+      "based-on": "ServiceRequest (CCSC referral) or CarePlan (patient education — required with encounter for that variant)",
+      "category": "Message category — SNOMED 409073007 for patient education",
+      "encounter": "Encounter the communication was created as part of — required for patient-education searches",
+      "identifier": "Business identifier",
+      "instantiates-canonical": "Protocol the communication instantiates",
+      "medium": "Channel or method of communication/instruction",
+      "part-of": "Task resource the communication belongs to",
+      "patient": "Patient resource ID or reference — required unless subject is provided",
+      "received": "Date/time the communication was received or teaching performed",
+      "recipient": "Recipient of the communication",
+      "sender": "Sender of the communication or who performed teaching",
+      "sent": "Date/time the communication was sent",
+      "status": "Event status, e.g. completed, entered-in-error",
+      "subject": "Subject of the communication (Patient) — equivalent to patient; if both are provided they must match"
+   },
+   "requireOneOf": [
+      "patient",
+      "subject"
+   ]
+}

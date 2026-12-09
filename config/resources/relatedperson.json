@@ -1,0 +1,31 @@
+{
+   "resource": "RelatedPerson",
+   "toolName": "relatedperson",
+   "title": "Related Person",
+   "description": "Search for or read a FHIR RelatedPerson resource — a person with a personal relationship to the patient, such as a MyChart proxy, emergency contact, friend/family contact, or home health/hospice caregiver. For direct read, provide _id alone. Epic's proxy and friends-and-family search variants document _id only (search behaves like a read); the outside-record (payer data exchange) variant also accepts patient.",
+   "supportsDirectRead": true,
+   "searchParams": {
+      "_id": "RelatedPerson resource ID — performs direct read when provided alone; the only parameter Epic documents for the proxy and friends-and-family variants",
+      "active": "Whether the related person record is active",
+      "address": "Address (any part)",
+      "address-city": "City of the address",
+      "address-country": "Country of the address",
+      "address-postalcode": "Postal code of the address",
+      "address-state": "State of the address",
+      "address-use": "Use of the address (home, work, etc.)",
+      "birthdate": "Date of birth",
+      "email": "Email address",
+      "gender": "Administrative gender",
+      "identifier": "Business identifier",
+      "name": "Name (any part)",
+      "patient": "Patient resource ID or reference — documented for the outside-record variant",
+      "phone": "Phone number",
+      "phonetic": "Phonetic name match",
+      "relationship": "Relationship to the patient",
+      "telecom": "Any contact detail"
+   },
+   "requireOneOf": [
+      "_id",
+      "patient"
+   ]
+}

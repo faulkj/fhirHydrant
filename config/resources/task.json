@@ -1,0 +1,34 @@
+{
+   "resource": "Task",
+   "toolName": "task",
+   "title": "Task",
+   "description": "Search for or read a FHIR Task resource. Epic exposes task variants by code: community-resource (referral-request tasks from Continued Care & Services Coordination workflows, e.g. post-discharge DME or social services) and episode-checklist (episode checklist tasks, which additionally require focus = episode reference). For direct read, provide _id alone. For search, provide patient, subject, or encounter; narrow with code or status.",
+   "supportsDirectRead": true,
+   "searchParams": {
+      "_id": "Task resource ID — performs direct read when provided alone",
+      "authored-on": "Date the task was created",
+      "based-on": "Request the task is based on",
+      "business-status": "Business-level status of the task",
+      "code": "Task type: community-resource or episode-checklist; omit to return all valid tasks",
+      "encounter": "Encounter the task belongs to — accepted in place of patient/subject",
+      "focus": "What the task acts on — required by Epic for episode-checklist searches (episode reference)",
+      "group-identifier": "Shared identifier for a task group",
+      "identifier": "Business identifier",
+      "intent": "Task intent",
+      "modified": "Date the task was last modified",
+      "owner": "Who is responsible for performing the task",
+      "part-of": "Parent task",
+      "patient": "Patient resource ID or reference — required unless subject or encounter is provided",
+      "performer": "Requested performer type",
+      "period": "Period the task covers",
+      "priority": "Task priority",
+      "requester": "Who requested the task",
+      "status": "Task status, e.g. in-progress, completed, cancelled; defaults to in-progress and completed",
+      "subject": "Subject of the task (Patient) — equivalent to patient; if both are provided they must match"
+   },
+   "requireOneOf": [
+      "patient",
+      "subject",
+      "encounter"
+   ]
+}

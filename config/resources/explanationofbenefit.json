@@ -1,0 +1,35 @@
+{
+   "resource": "ExplanationOfBenefit",
+   "toolName": "explanationofbenefit",
+   "title": "Explanation of Benefit",
+   "description": "Search for or read a FHIR ExplanationOfBenefit resource — claims data processed by health plans (services rendered and cost information) and medical-benefit prior authorizations. For direct read, provide _id alone. For search, provide patient (required); use the use parameter to select claim, preauthorization, or both, and narrow with service-date, created, or type.",
+   "supportsDirectRead": true,
+   "searchParams": {
+      "_id": "ExplanationOfBenefit resource ID — performs direct read when provided alone",
+      "billable-period-start": "Start date of the claim's billing period (date range)",
+      "care-team": "Member of the care team",
+      "claim": "Claim resource reference",
+      "coverage": "Plan under which the claim was adjudicated",
+      "created": "Creation date of the claim or prior auth response",
+      "detail-udi": "UDI on a line-item detail product or service",
+      "disposition": "Contents of the disposition message",
+      "encounter": "Encounters associated with a billed line item",
+      "enterer": "Party responsible for entering the claim",
+      "facility": "Facility responsible for the goods and services",
+      "identifier": "Claim ID(s), comma-separated for multiple",
+      "item-udi": "UDI on a line-item product or service",
+      "patient": "Patient resource ID or reference — required",
+      "payee": "Party receiving payment for the claim",
+      "procedure-udi": "UDI associated with a procedure",
+      "provider": "PractitionerRole or Organization reference",
+      "service-date": "Range of service dates for the claim",
+      "service-start-date": "Date services start for the claim (date range)",
+      "status": "Status of the ExplanationOfBenefit",
+      "subdetail-udi": "UDI on a line-item subdetail product or service",
+      "type": "Claim type(s): institutional, professional, oral, pharmacy (comma-separated)",
+      "use": "claim, preauthorization, or both (comma-separated); omit for both"
+   },
+   "requireOneOf": [
+      "patient"
+   ]
+}

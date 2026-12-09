@@ -1,0 +1,18 @@
+{
+   "resource": "ResearchSubject",
+   "toolName": "researchsubject",
+   "title": "Research Subject",
+   "description": "Search for or read a FHIR ResearchSubject resource — a patient's enrollment in a research study, including study, study arm, and consent status. For direct read, provide _id alone. For search, provide patient (required); narrow with study or status. Use the researchstudy tool to read the referenced study details.",
+   "supportsDirectRead": true,
+   "searchParams": {
+      "_id": "ResearchSubject resource ID — performs direct read when provided alone",
+      "date": "Start and end of participation",
+      "identifier": "Business identifier for the research subject in a study",
+      "patient": "Patient resource ID or reference — required",
+      "status": "Progression of the subject through the study",
+      "study": "ResearchStudy FHIR ID"
+   },
+   "requireOneOf": [
+      "patient"
+   ]
+}

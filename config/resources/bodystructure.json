@@ -1,0 +1,19 @@
+{
+   "resource": "BodyStructure",
+   "toolName": "bodystructure",
+   "title": "Body Structure",
+   "description": "Search for or read a FHIR BodyStructure resource. Epic exposes two variants: tooth records (individual anatomic tooth records) and organ records (donor/recipient organs). For direct read, provide _id alone. For search, Epic requires patient or subject PLUS BOTH location and morphology: for teeth, morphology is \"teeth\" or \"302214001\" and location is \"[notation OID]|[tooth ID]\"; for organs, morphology is \"organs\", \"http://snomed.info/sct|91723000\" (donor), or recipient code, and location is \"http://snomed.info/sct|SNOMEDCODE\".",
+   "supportsDirectRead": true,
+   "searchParams": {
+      "_id": "BodyStructure resource ID — performs direct read when provided alone",
+      "identifier": "Business identifier",
+      "location": "Body location — tooth: \"[notation OID]|[tooth ID]\"; organ: \"http://snomed.info/sct|SNOMEDCODE\". Required by Epic for search",
+      "morphology": "Variant selector — \"teeth\"/\"302214001\" for tooth records, \"organs\" or donor/recipient SNOMED codes for organs. Required by Epic for search",
+      "patient": "Patient resource ID or reference — required unless subject is provided",
+      "subject": "Subject (Patient) — equivalent to patient"
+   },
+   "requireOneOf": [
+      "patient",
+      "subject"
+   ]
+}

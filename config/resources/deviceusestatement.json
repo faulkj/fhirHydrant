@@ -1,0 +1,18 @@
+{
+   "resource": "DeviceUseStatement",
+   "toolName": "deviceusestatement",
+   "title": "Device Use Statement",
+   "description": "Search for or read a FHIR DeviceUseStatement resource — a record of a patient's use of a healthcare device (implantable or external). For direct read, provide _id alone. For search, provide patient (required by Epic for every variant); narrow with device (a Device resource reference).",
+   "supportsDirectRead": true,
+   "searchParams": {
+      "_id": "DeviceUseStatement resource ID — performs direct read when provided alone",
+      "device": "Device resource reference the statement is about",
+      "identifier": "Business identifier",
+      "patient": "Patient resource ID or reference — required",
+      "subject": "Subject of the statement (Patient) — equivalent to patient"
+   },
+   "requireOneOf": [
+      "patient",
+      "subject"
+   ]
+}

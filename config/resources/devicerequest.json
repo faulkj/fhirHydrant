@@ -1,0 +1,30 @@
+{
+   "resource": "DeviceRequest",
+   "toolName": "devicerequest",
+   "title": "Device Request",
+   "description": "Search for or read a FHIR DeviceRequest resource — a request for a patient to use a medical device. Epic supports external devices only (e.g. wheelchairs, hearing aids), not implants. For direct read, provide _id alone. For search, provide patient (required); narrow with status or intent.",
+   "supportsDirectRead": true,
+   "searchParams": {
+      "_id": "DeviceRequest resource ID — performs direct read when provided alone",
+      "authored-on": "Date the request was made, or the day of the containing order",
+      "based-on": "Parent order containing the request",
+      "code": "Procedure code (SNOMED; also CPT and others, falling back to procedure ID)",
+      "device": "Device being requested",
+      "encounter": "Encounter where the device was ordered",
+      "event-date": "Period during which the order is active",
+      "group-identifier": "Composite request identifier",
+      "identifier": "Business identifier",
+      "instantiates-canonical": "Protocol the request instantiates",
+      "insurance": "Associated insurance coverage",
+      "intent": "Request intent: order, proposal, or plan",
+      "patient": "Patient resource ID or reference — required (always required by Epic)",
+      "performer": "Requested performer",
+      "prior-request": "Request this one replaces",
+      "requester": "Provider responsible for making the request",
+      "status": "Request status: active, completed, draft, cancelled, unknown; omit for all",
+      "subject": "Patient identifier (equivalent to patient)"
+   },
+   "requireOneOf": [
+      "patient"
+   ]
+}
