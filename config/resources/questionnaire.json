@@ -1,0 +1,13 @@
+{
+   "resource": "Questionnaire",
+   "toolName": "questionnaire",
+   "title": "Questionnaire",
+   "description": "Read a FHIR Questionnaire resource — the definition (questions, structure) of a form answered in a QuestionnaireResponse. Provide _id alone; Epic supports retrieval by ID only (search behaves like a read). The ID is typically obtained from QuestionnaireResponse.questionnaire.",
+   "supportsDirectRead": true,
+   "searchParams": {
+      "_id": "Questionnaire resource ID — the only supported parameter; search behaves like a read"
+   },
+   "requireOneOf": [
+      "_id"
+   ]
+}

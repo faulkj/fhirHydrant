@@ -1,0 +1,21 @@
+{
+   "resource": "ImmunizationRecommendation",
+   "toolName": "immunizationrecommendation",
+   "title": "Immunization Recommendation",
+   "description": "Search for or read a FHIR ImmunizationRecommendation resource — vaccines recommended for a patient based on their current immunization orders (forecasting), not administered or refused doses. Epic documents this resource as available only for healthcare organizations in the Netherlands. For direct read, provide _id alone. For search, provide patient (required); narrow with status or vaccine-type.",
+   "supportsDirectRead": true,
+   "searchParams": {
+      "_id": "ImmunizationRecommendation resource ID — performs direct read when provided alone",
+      "date": "Date the recommendation(s) were created",
+      "identifier": "Business identifier",
+      "information": "Patient observations supporting the recommendation",
+      "patient": "Patient resource ID or reference — required",
+      "status": "Vaccine recommendation status",
+      "support": "Past immunizations supporting the recommendation",
+      "target-disease": "Disease the recommended vaccine targets",
+      "vaccine-type": "Vaccine or vaccine group the recommendation applies to"
+   },
+   "requireOneOf": [
+      "patient"
+   ]
+}

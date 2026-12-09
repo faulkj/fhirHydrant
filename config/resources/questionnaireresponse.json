@@ -1,0 +1,24 @@
+{
+   "resource": "QuestionnaireResponse",
+   "toolName": "questionnaireresponse",
+   "title": "Questionnaire Response",
+   "description": "Search for or read a FHIR QuestionnaireResponse resource — a patient's completed answers to a questionnaire or structured form. Epic returns only completed patient-entered questionnaire responses (immunization questionnaires excluded). For direct read, provide _id alone. For search, provide patient (required); narrow with encounter or authored. The questionnaire element references the Questionnaire definition, retrievable by ID via the questionnaire tool.",
+   "supportsDirectRead": true,
+   "searchParams": {
+      "_id": "QuestionnaireResponse resource ID — performs direct read when provided alone",
+      "author": "Who recorded the answers",
+      "authored": "Date/time the response was submitted (UTC)",
+      "based-on": "Order or care plan the response fulfills",
+      "encounter": "Encounter the response is associated with — refines results to specific visits",
+      "identifier": "Business identifier",
+      "part-of": "Procedure or observation the response is part of",
+      "patient": "Patient resource ID or reference — required; one patient per search",
+      "questionnaire": "Questionnaire definition reference (Questionnaire/FHIR ID format)",
+      "source": "Patient or RelatedPerson who answered (patient themselves or a proxy)",
+      "status": "Response status — Epic only returns completed",
+      "subject": "Subject the questionnaire was assigned to (Patient)"
+   },
+   "requireOneOf": [
+      "patient"
+   ]
+}

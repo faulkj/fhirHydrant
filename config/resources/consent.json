@@ -1,0 +1,30 @@
+{
+   "resource": "Consent",
+   "toolName": "consent",
+   "title": "Consent",
+   "description": "Search for or read a FHIR Consent resource. Epic exposes two variants: consent documents (metadata about consent forms on file — type and effective period, not the document itself) and code status (the level of medical intervention a patient consents to if their heart or breathing stops; category http://snomed.info/sct|11291000146105). For direct read, provide _id alone. For search, provide patient or subject; narrow with category, status, or date.",
+   "supportsDirectRead": true,
+   "searchParams": {
+      "_id": "Consent resource ID — performs direct read when provided alone",
+      "action": "Action the consent covers",
+      "actor": "Who or what the consent applies to",
+      "category": "Consent type — FHIR consent-category codes for documents, or http://snomed.info/sct|11291000146105 for code status",
+      "consentor": "Who agreed to the consent",
+      "data": "Data the consent applies to",
+      "date": "Date/time the consent document or code status was created",
+      "identifier": "Document or code status order ID",
+      "organization": "Custodian organization",
+      "patient": "Patient resource ID or reference — required unless subject is provided",
+      "period": "Time period the consent document is valid for",
+      "purpose": "Purpose of the consent",
+      "scope": "Scope of the consent",
+      "security-label": "Security label on the consent",
+      "source-reference": "Source document or answered questions reference",
+      "status": "Consent state (FHIR ConsentState value set, e.g. active, inactive)",
+      "subject": "Subject of the consent (Patient) — equivalent to patient; if both are provided they must match"
+   },
+   "requireOneOf": [
+      "patient",
+      "subject"
+   ]
+}

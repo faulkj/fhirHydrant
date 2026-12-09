@@ -1,0 +1,24 @@
+{
+   "resource": "NutritionOrder",
+   "toolName": "nutritionorder",
+   "title": "Nutrition Order",
+   "description": "Search for or read a FHIR NutritionOrder resource — diet orders including oral diets, nutrition supplements, enteral (tube) feedings, and infant formula, plus food allergies, intolerances, and dietary preferences from the order. For direct read, provide _id alone. For search, provide patient (required); narrow with datetime, status, or oraldiet.",
+   "supportsDirectRead": true,
+   "searchParams": {
+      "_id": "NutritionOrder resource ID — performs direct read when provided alone",
+      "additive": "Additive in the enteral formula",
+      "datetime": "Date the nutrition order was requested",
+      "encounter": "Encounter the order is associated with",
+      "formula": "Enteral formula type",
+      "identifier": "Business identifier",
+      "instantiates-canonical": "Protocol the order instantiates",
+      "oraldiet": "Type of diet consumed orally",
+      "patient": "Patient resource ID or reference — required",
+      "provider": "Provider who ordered the diet",
+      "status": "Order status: draft, active, completed, revoked, unknown, entered-in-error",
+      "supplement": "Oral nutrition supplement type"
+   },
+   "requireOneOf": [
+      "patient"
+   ]
+}

@@ -1,0 +1,22 @@
+{
+   "resource": "Flag",
+   "toolName": "flag",
+   "title": "Flag",
+   "description": "Search for or read a FHIR Flag resource — patient safety alerts and chart flags. Epic splits flags by category: patient-fyi (FYI notes), isolation (isolation precautions), health-concern, and infection. For direct read, provide _id alone. For search, provide patient or subject; use category to pick the flag type (omit to query the default variant) and status or date to narrow.",
+   "supportsDirectRead": true,
+   "searchParams": {
+      "_id": "Flag resource ID — performs direct read when provided alone",
+      "author": "Practitioner who added the flag (isolation flags only)",
+      "category": "Flag type: patient-fyi, isolation, health-concern, or infection",
+      "date": "Period the flag was active; only period.start is populated for currently active flags",
+      "encounter": "Encounter the flag is associated with (isolation and infection flags)",
+      "identifier": "Business identifier",
+      "patient": "Patient resource ID or reference — required unless subject is provided",
+      "status": "Flag status: active, inactive, entered-in-error; omit to return all",
+      "subject": "Subject of the flag (Patient) — equivalent to patient; if both are provided they must match"
+   },
+   "requireOneOf": [
+      "patient",
+      "subject"
+   ]
+}

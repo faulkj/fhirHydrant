@@ -1,0 +1,21 @@
+{
+   "resource": "FamilyMemberHistory",
+   "toolName": "familymemberhistory",
+   "title": "Family Member History",
+   "description": "Search for or read a FHIR FamilyMemberHistory resource — a family member in the patient's family history, with demographics and any conditions documented for that relative. For direct read, provide _id alone. For search, provide patient (required); narrow with relationship, code (condition), or status.",
+   "supportsDirectRead": true,
+   "searchParams": {
+      "_id": "FamilyMemberHistory resource ID — performs direct read when provided alone",
+      "code": "Condition the family member had (coded)",
+      "date": "When the history was recorded or last updated",
+      "identifier": "Business identifier",
+      "instantiates-canonical": "Questionnaire or protocol the history instantiates",
+      "patient": "Patient resource ID or reference — required; returns all family members for the patient",
+      "relationship": "Relationship to the patient (e.g. mother, father, sibling)",
+      "sex": "Family member's biological sex",
+      "status": "Completion status: health-unknown or completed"
+   },
+   "requireOneOf": [
+      "patient"
+   ]
+}
