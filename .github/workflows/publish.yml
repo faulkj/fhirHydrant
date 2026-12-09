@@ -62,6 +62,21 @@ jobs:
            env:
               NPM_CONFIG_PROVENANCE: true
 
+         - name: Wait for npm propagation
+           run: |
+              PACKAGE=$(node -p "require('./package.json').name")
+              VERSION=$(node -p "require('./package.json').version")
+              for i in $(seq 1 30); do
+                 if npm view "$PACKAGE@$VERSION" version >/dev/null 2>&1; then
+                    echo "$PACKAGE@$VERSION visible on npm"
+                    exit 0
+                 fi
+                 echo "Waiting for $PACKAGE@$VERSION to appear on npm ($i/30)..."
+                 sleep 10
+              done
+              echo "Timed out waiting for npm to serve $PACKAGE@$VERSION" >&2
+              exit 1
+
          - name: Authenticate to MCP Registry
            run: ./mcp-publisher login github-oidc
 
