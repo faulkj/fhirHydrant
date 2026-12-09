@@ -1,0 +1,27 @@
+{
+   "resource": "MedicationAdministration",
+   "toolName": "medicationadministration",
+   "title": "Medication Administration",
+   "description": "Search for or read a FHIR MedicationAdministration resource — a record of a medication actually given to a patient (inpatient MAR). For direct read, provide _id alone. For search, provide patient or subject; narrow with context (encounter), effective-time, or status. Use this for what was actually administered vs. what was ordered (MedicationRequest) or filled (MedicationDispense).",
+   "supportsDirectRead": true,
+   "searchParams": {
+      "_id": "MedicationAdministration resource ID — performs direct read when provided alone",
+      "code": "Medication code (RxNorm, etc.)",
+      "context": "Encounter or EpisodeOfCare reference — narrows to administrations during a specific visit",
+      "device": "Device used to administer the medication",
+      "effective-time": "Date/time the administration occurred (supports date ranges)",
+      "identifier": "Business identifier",
+      "medication": "Medication resource reference",
+      "patient": "Patient resource ID or reference — required unless subject is provided",
+      "performer": "Practitioner or device that performed the administration",
+      "reason-given": "Coded reason the medication was given",
+      "reason-not-given": "Coded reason the administration was not performed",
+      "request": "MedicationRequest this administration fulfills",
+      "status": "Status: in-progress, not-done, on-hold, completed, entered-in-error, stopped, unknown",
+      "subject": "Subject of the administration (Patient) — equivalent to patient, not usable at the same time"
+   },
+   "requireOneOf": [
+      "patient",
+      "subject"
+   ]
+}

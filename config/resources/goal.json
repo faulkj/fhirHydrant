@@ -1,0 +1,22 @@
+{
+   "resource": "Goal",
+   "toolName": "goal",
+   "title": "Goal",
+   "description": "Search for or read a FHIR Goal resource describing an intended health outcome for a patient (care plan goals). For direct read, provide _id alone. For search, provide patient or subject; narrow with lifecycle-status, category, or target-date.",
+   "supportsDirectRead": true,
+   "searchParams": {
+      "_id": "Goal resource ID — performs direct read when provided alone",
+      "achievement-status": "Progress toward the goal: in-progress, improving, worsening, no-change, achieved, sustaining, not-achieved, no-progress, not-attainable",
+      "category": "Category of the goal (e.g. dietary, safety, behavioral, nursing, physiotherapy)",
+      "identifier": "Business identifier",
+      "lifecycle-status": "Lifecycle status: proposed, planned, accepted, active, on-hold, completed, cancelled, entered-in-error, rejected",
+      "patient": "Patient resource ID or reference — required unless subject is provided",
+      "start-date": "Date the goal pursuit began",
+      "subject": "Subject of the goal (Patient) — equivalent to patient, not usable at the same time",
+      "target-date": "Target date for achieving the goal"
+   },
+   "requireOneOf": [
+      "patient",
+      "subject"
+   ]
+}

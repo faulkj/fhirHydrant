@@ -1,0 +1,24 @@
+{
+   "resource": "Device",
+   "toolName": "device",
+   "title": "Device",
+   "description": "Search for or read a FHIR Device resource — implants and other medical devices associated with a patient. For direct read, provide _id alone. For search, provide patient; narrow with type, status, or UDI fields (udi-carrier, udi-di).",
+   "supportsDirectRead": true,
+   "searchParams": {
+      "_id": "Device resource ID — performs direct read when provided alone",
+      "device-name": "Device name (manufacturer name, model name, or user-friendly name)",
+      "identifier": "Business identifier",
+      "location": "Location where the device is found",
+      "manufacturer": "Device manufacturer name",
+      "model": "Model number of the device",
+      "organization": "Organization responsible for the device",
+      "patient": "Patient resource ID or reference the device is affixed to or implanted in",
+      "status": "Status: active, inactive, entered-in-error, unknown",
+      "type": "Device type (coded)",
+      "udi-carrier": "Full UDI barcode string (carrier HRF)",
+      "udi-di": "UDI device identifier (DI) portion"
+   },
+   "requireOneOf": [
+      "patient"
+   ]
+}
